@@ -21,7 +21,8 @@ h1,h2,h3{font-family:'Squada One',sans-serif;font-weight:400;line-height:1;margi
 .hero .ph{display:block;width:100%;height:min(62vh,680px);object-fit:cover;object-position:40% 9%}
 .slash{position:relative;margin-top:-118px;padding:0 0 44px;color:#fff}
 .slash:before{content:"";position:absolute;inset:0;background:var(--navy);clip-path:polygon(0 0,62% 0,calc(62% + 110px) 118px,100% 118px,100% 100%,0 100%)}
-.slash:after{content:"";position:absolute;left:0;top:-8px;width:62%;height:8px;background:var(--red)}
+.slash:after{content:"";position:absolute;left:0;top:-15px;width:62%;height:15px;background:var(--red)}
+.jaw{position:absolute;z-index:1;left:calc(62% - 12px);top:-45px;width:76px;height:76px;fill:var(--red)}
 .slash .w{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px 40px;padding-top:30px;align-items:end}
 .slash h1{font-size:clamp(46px,6.2vw,88px)}.slash h1 b{font-weight:400;color:#ff4a3d}
 .slash p{margin:12px 0 0;font-size:18px;color:#d9ddf2}
@@ -40,11 +41,16 @@ h1,h2,h3{font-family:'Squada One',sans-serif;font-weight:400;line-height:1;margi
 .line select,.line input{font:inherit;line-height:1.2;color:var(--navy);background:#fff8dd;border:0;border-bottom:4px solid var(--red);border-radius:4px 4px 0 0;padding:3px 10px;max-width:100%}
 .line input{width:9.2em}.line input::placeholder{color:#75683a;opacity:1}
 .err{color:#8c0f08;font-weight:700;min-height:1.6em;margin:8px 0 10px}
+.turn{position:absolute;right:0;bottom:-76px;width:335px;overflow:visible;pointer-events:none}#tn{transform:rotate(0deg);transform-origin:29px 40px;transform-box:view-box}
+@media(prefers-reduced-motion:no-preference){#tn{transition:transform .5s cubic-bezier(.3,1.5,.5,1)}}
 .say small{display:block;margin-top:14px;font-size:16px}
 /* services */
 .work{background:var(--navy);color:#fff;padding:90px 0;position:relative}
 .work:before{content:"";position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(45deg,#101548 0 9px,transparent 9px 18px),repeating-linear-gradient(-45deg,#0e1342 0 9px,transparent 9px 18px)}
 .work .w{position:relative}
+.board{display:flex;justify-content:space-between;align-items:flex-start;height:200px;margin-bottom:40px;border-top:6px solid #2a3070;padding:0 6px}
+.board svg{fill:url(#st);transform-origin:50% 0;margin-top:-6px;width:auto;flex:none}
+@media(prefers-reduced-motion:no-preference){.board svg{transition:transform .5s}.board:hover svg{transform:rotate(5deg)}.board:hover svg:nth-child(2n){transform:rotate(-4deg)}}
 .big{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:#fff;color:var(--ink);margin-bottom:56px;scroll-margin-top:20px}
 .big img{width:100%;height:100%;object-fit:cover;min-height:320px}.big div{padding:46px 44px}
 .big h2{font-size:clamp(44px,5vw,66px);color:var(--navy)}.big p{margin:14px 0 0}
@@ -74,10 +80,10 @@ blockquote b{display:block;background:var(--navy);color:#fff;padding:9px 22px;fo
 .tow{position:fixed;z-index:9;left:0;right:0;bottom:0;background:var(--navy);color:#fff;border-top:7px solid;border-image:repeating-linear-gradient(135deg,var(--yard) 0 14px,#111 14px 28px) 7;text-align:center;text-decoration:none;font-weight:600;padding:11px 10px calc(11px + env(safe-area-inset-bottom));font-size:16px}
 .tow b{color:var(--yard);white-space:nowrap}
 @media(max-width:760px){
-.hero .ph{height:56vh}.slash{margin-top:-46px}.slash:before{clip-path:polygon(0 0,70% 0,calc(70% + 44px) 46px,100% 46px,100% 100%,0 100%)}.slash:after{width:70%}
+.hero .ph{height:56vh}.slash{margin-top:-46px}.slash:before{clip-path:polygon(0 0,70% 0,calc(70% + 44px) 46px,100% 46px,100% 100%,0 100%)}.slash:after{width:70%;height:11px;top:-11px}.jaw{left:calc(70% - 10px);width:54px;height:54px;top:-33px}
 .slash .w{grid-template-columns:1fr;padding-top:26px}.slash h1{font-size:50px}
 .sign{font-size:18px}.sign .w{gap:0 10px}.sign a{padding:9px 0}.sign i:nth-of-type(4){display:none}
-.say,.work,.glass{padding:60px 0}.big,.st,.find .w{grid-template-columns:1fr}.big img{min-height:0;max-height:280px}.big div{padding:30px 24px}
+.turn{position:relative;display:block;width:250px;bottom:auto;right:auto;margin:22px 0 -20px}.say,.work,.glass{padding:60px 0}.board{height:150px;margin-bottom:34px}.board svg:nth-of-type(n+8){display:none}.big,.st,.find .w{grid-template-columns:1fr}.big img{min-height:0;max-height:280px}.big div{padding:30px 24px}
 .pil{grid-template-columns:60px 1fr;gap:4px 18px}.pil svg{width:56px;height:56px;grid-row:1/3}.pil h3{font-size:29px}.pil p{grid-column:2}
 .find .w{gap:34px;padding:60px 0}.find img{max-height:420px}
 .line{line-height:1.85}.line select{width:auto;max-width:100%}
@@ -87,16 +93,19 @@ blockquote b{display:block;background:var(--navy);color:#fff;padding:9px 22px;fo
 <style>body{margin:0}</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fb"/><stop offset=".5" stop-color="#b9c1d6"/><stop offset="1" stop-color="#7f89a8"/></linearGradient>
+<symbol id="sp" viewBox="0 0 280 80"><path d="M8.8 26A36 36 0 1 1 8.8 54L36 54L46 40L36 26Z" transform="rotate(-15 42 40)"/><path d="M66 28H236V52H66Z"/><path transform="translate(-110 0)" d="M334 40a26 26 0 1 0 52 0a26 26 0 1 0-52 0ZM360 25l13 7.5v15l-13 7.5l-13-7.5v-15Z" fill-rule="evenodd"/></symbol></defs></svg>
 <header class="hero" id="top">
  <img class="ph" src="img/front.jpg" alt="Auto Perfection Centre workshop with mechanics in red overalls working on two cars" width="1600" height="1400" fetchpriority="high">
- <div class="slash"><div class="w"><div><h1>Your vehicle.<br><b>Our priority.</b></h1><p>Car diagnosis, repair and body work at Star Oil, La-Bawaleshie Road, East Legon.</p></div><div><a class="go" href="#say">Tell us what's wrong</a></div></div></div>
+ <div class="slash"><svg class="jaw" viewBox="0 0 80 80" aria-hidden="true"><path d="M8.8 26A36 36 0 1 1 8.8 54L36 54L46 40L36 26Z" transform="rotate(165 42 40)"/></svg><div class="w"><div><h1>Your vehicle.<br><b>Our priority.</b></h1><p>Car diagnosis, repair and body work at Star Oil, La-Bawaleshie Road, East Legon.</p></div><div><a class="go" href="#say">Tell us what's wrong</a></div></div></div>
  <nav class="sign" aria-label="Services"><div class="w"><a href="#diagnosis">Diagnosis</a><i></i><a href="#repair">Repair</a><i></i><a href="#service">Service</a><i></i><a href="#calibration">Calibration</a><i></i><a href="#body">Body works</a></div></nav>
 </header>
 <main>
 <section class="say" id="say"><div class="w"><h2>Finish this sentence</h2>
  <form id="f" novalidate><div class="line">My <input id="car" aria-label="Car make, model and year" placeholder="car and year" maxlength="60" autocomplete="off"> <select id="sym" aria-label="What is wrong"><option>has a warning light on</option><option>is making a strange noise</option><option>is overheating</option><option>is smoking</option><option>shakes when I drive</option><option>has weak brakes</option><option>has an A/C problem</option><option>will not start</option><option>was in an accident</option><option>needs spraying</option><option>needs an oil change</option><option>needs detailing</option><option>needs a general service</option></select> and it <select id="mov" aria-label="Can it move"><option value="can be driven">can be driven.</option><option value="can't move and may need towing">can't move.</option></select> <span id="ask">I'd like to come</span> <select id="when" aria-label="When"><option value="today">today.</option><option value="tomorrow">tomorrow.</option><option value="this week">this week.</option><option value="on Saturday">on Saturday.</option></select></div>
- <p class="err" id="e" role="alert"></p><button class="go">Send it on WhatsApp</button><small>WhatsApp opens with your sentence written. You can add a photo before you send.</small></form></div></section>
+ <p class="err" id="e" role="alert"></p><button class="go">Send it on WhatsApp</button><small>WhatsApp opens with your sentence written. You can add a photo before you send.</small></form><svg class="turn" viewBox="-30 -30 440 300" aria-hidden="true"><circle cx="29" cy="40" r="27" fill="#0b0f3a22"/><g id="tn" fill="#0b0f3a"><g transform="rotate(0 29 40)"><path d="M8.8 26A36 36 0 1 1 8.8 54L36 54L46 40L36 26Z"/><path d="M66 28H346V52H66Z"/><path d="M334 40a26 26 0 1 0 52 0a26 26 0 1 0-52 0ZM360 25l13 7.5v15l-13 7.5l-13-7.5v-15Z" fill-rule="evenodd"/></g><path d="M13 40L21 26H37L45 40L37 54H21Z" fill="#dc2018"/><circle cx="29" cy="40" r="7" fill="#f2c230"/></g></svg></div></section>
 <section class="work"><div class="w">
+ <div class="board" aria-hidden="true"><svg viewBox="0 0 80 280" style="height:186.0px" ><use href="#sp" width="280" height="80" transform="translate(80 0) rotate(90)"/></svg><svg viewBox="0 0 80 280" style="height:175.46px" ><use href="#sp" width="280" height="80" transform="translate(80 0) rotate(90)"/></svg><svg viewBox="0 0 80 280" style="height:164.92px" ><use href="#sp" width="280" height="80" transform="translate(80 0) rotate(90)"/></svg><svg viewBox="0 0 80 280" style="height:154.38px" ><use href="#sp" width="280" height="80" transform="translate(80 0) rotate(90)"/></svg><svg viewBox="0 0 80 280" style="height:143.84px" ><use href="#sp" width="280" height="80" transform="translate(80 0) rotate(90)"/></svg><svg viewBox="0 0 80 280" style="height:133.3px" ><use href="#sp" width="280" height="80" transform="translate(80 0) rotate(90)"/></svg><svg viewBox="0 0 80 280" style="height:122.76px" ><use href="#sp" width="280" height="80" transform="translate(80 0) rotate(90)"/></svg><svg viewBox="0 0 80 280" style="height:112.22px" ><use href="#sp" width="280" height="80" transform="translate(80 0) rotate(90)"/></svg><svg viewBox="0 0 80 280" style="height:101.67999999999999px" ><use href="#sp" width="280" height="80" transform="translate(80 0) rotate(90)"/></svg><svg viewBox="0 0 80 280" style="height:91.14px" ><use href="#sp" width="280" height="80" transform="translate(80 0) rotate(90)"/></svg><svg viewBox="0 0 80 280" style="height:80.6px" ><use href="#sp" width="280" height="80" transform="translate(80 0) rotate(90)"/></svg></div>
  <div class="big" id="diagnosis"><img src="img/kia.jpg" alt="Front of a silver Kia on the workshop's yellow floor" width="1200" height="900" loading="lazy"><div><h2>Diagnosis first</h2><p>Full computer diagnostics and an inspection, to find the problem before it becomes an expensive repair.</p><p>Don't ignore warning lights, unusual engine or brake sounds, smoke, vibrations or weak brakes.</p></div></div>
  <div class="pil" id="repair"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="17"/><circle cx="32" cy="32" r="5"/><path d="M32 15v5M32 44v5M15 32h5M44 32h5M20 20l3 3M41 41l3 3M44 20l-3 3M23 41l-3 3"/></svg><h3>Repair</h3><p>Engine, transmission, brake pads and discs, suspension, air conditioning, lights and electrical work.</p></div>
  <div class="pil" id="service"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M32 15c7 9 11 14 11 20a11 11 0 0 1-22 0c0-6 4-11 11-20zM26 36a6 6 0 0 0 6 6"/></svg><h3>Service</h3><p>Oil and transmission fluid changes, spark plugs and general servicing. Emergency towing too.</p></div>
@@ -113,6 +122,9 @@ blockquote b{display:block;background:var(--navy);color:#fff;padding:9px 22px;fo
 <script>
 var $=function(i){return document.getElementById(i)};
 $('car').addEventListener('input',function(){$('e').textContent=''});
+var T={};function turn(){var n=Object.keys(T).filter(function(k){return T[k]}).length;$('tn').style.transform='rotate('+n*8+'deg)'}
+['sym','mov','when'].forEach(function(k){$(k).addEventListener('change',function(){T[k]=1;turn()})});
+$('car').addEventListener('input',function(){T.car=!!this.value.trim();turn()});
 $('mov').addEventListener('change',function(){$('ask').textContent=/^can't/.test(this.value)?'I need help':"I'd like to come"});
 $('f').addEventListener('submit',function(ev){ev.preventDefault();var c=$('car').value.trim().replace(/\s+/g,' ');
  if(!c){$('e').textContent='Please type your car first, for example Toyota Corolla 2014.';$('car').focus();return}
